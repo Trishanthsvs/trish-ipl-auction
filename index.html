@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRISH IPL AUCTION</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+header {
+    text-align:center;
+    padding:40px 20px;
+    animation: fadeIn 2s ease;
+}
+
+header h1 {
+    font-size:60px;
+    margin:0;
+    text-shadow:0 0 20px #00e6ff;
+}
+
+header p {
+    opacity:0.8;
+}
+
+.container {
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.card {
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    margin:15px;
+    width:250px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00e6ff;
+}
+
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.team {
+    margin-top:30px;
+    text-align:center;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(-20px);} 
+    to {opacity:1; transform:translateY(0);} 
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🔥 TRISH IPL AUCTION 🔥</h1>
+    <p>Build Your Dream Team | Budget: ₹300 Cr</p>
+</header>
+
+<div class="container" id="players"></div>
+
+<div class="team">
+    <h2>Your Team 🏏</h2>
+    <ul id="teamList"></ul>
+    <h3 id="budget">Remaining Budget: 300 Cr</h3>
+</div>
+
+<script>
+let budget = 300;
+let team = [];
+let overseasCount = 0;
+
+const players = [
+ {name:"Virat Kohli", price:20, overseas:false},
+ {name:"MS Dhoni", price:15, overseas:false},
+ {name:"Rohit Sharma", price:18, overseas:false},
+ {name:"AB de Villiers", price:15, overseas:true},
+ {name:"Chris Gayle", price:12, overseas:true},
+ {name:"David Warner", price:14, overseas:true},
+ {name:"Jasprit Bumrah", price:16, overseas:false},
+ {name:"Ben Stokes", price:15, overseas:true}
+];
+
+const container = document.getElementById("players");
+
+players.forEach((p,index)=>{
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>Price: ${p.price} Cr</p>
+        <button onclick="buyPlayer(${index})">Bid</button>
+    `;
+    container.appendChild(card);
+});
+
+function buyPlayer(i){
+    const p = players[i];
+
+    if(team.length >= 25){
+        alert("Team Full!");
+        return;
+    }
+
+    if(p.overseas && overseasCount >= 8){
+        alert("Overseas limit reached!");
+        return;
+    }
+
+    if(budget < p.price){
+        alert("Not enough budget!");
+        return;
+    }
+
+    team.push(p.name);
+    budget -= p.price;
+    if(p.overseas) overseasCount++;
+
+    updateUI();
+}
+
+function updateUI(){
+    document.getElementById("teamList").innerHTML = team.map(t=>`<li>${t}</li>`).join("");
+    document.getElementById("budget").innerText = "Remaining Budget: " + budget + " Cr";
+}
+</script>
+
+</body>
+</html>
